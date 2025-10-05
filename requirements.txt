@@ -1,0 +1,6 @@
+Flask==2.3.3
+pyodbc==4.0.39
+pandas==2.0.3
+plotly==5.15.0
+folium==0.14.0
+geopy==2.3.0
