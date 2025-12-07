@@ -310,7 +310,6 @@
     </style>
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="/">
@@ -326,11 +325,9 @@
         </div>
     </nav>
 
-    <!-- Conteúdo Principal -->
     <div class="main-container">
         <div class="container-fluid py-4">
             
-            <!-- Cabeçalho -->
             <div class="row mb-4">
                 <div class="col-12 text-center">
                     <h1 class="section-title fade-in-up">Dashboard Principal</h1>
@@ -338,7 +335,6 @@
                 </div>
             </div>
 
-            <!-- Filtros -->
             <div class="filters-container fade-in-up">
                 <div class="row align-items-center">
                     <div class="col-md-8">
@@ -383,16 +379,9 @@
                 </div>
             </div>
 
-            <!-- KPIs Principais -->
             <div class="stats-grid fade-in-up" id="kpi-container">
-                <!-- Skeleton loading -->
-                <div class="card metric-card skeleton" style="height: 150px;"></div>
-                <div class="card metric-card skeleton" style="height: 150px;"></div>
-                <div class="card metric-card skeleton" style="height: 150px;"></div>
-                <div class="card metric-card skeleton" style="height: 150px;"></div>
             </div>
 
-            <!-- Primeira Linha de Gráficos -->
             <div class="row fade-in-up">
                 <div class="col-xl-6 col-lg-6 mb-4">
                     <div class="card">
@@ -400,7 +389,7 @@
                             <h5><i class="fas fa-chart-line me-2"></i>Evolução Mensal de Vendas</h5>
                         </div>
                         <div class="card-body">
-                            <div id="grafico-mensal" class="skeleton" style="height: 350px; border-radius: 10px;"></div>
+                            <div id="grafico-mensal" style="height: 350px; border-radius: 10px;"></div>
                         </div>
                     </div>
                 </div>
@@ -410,13 +399,12 @@
                             <h5><i class="fas fa-map me-2"></i>Vendas por Estado</h5>
                         </div>
                         <div class="card-body">
-                            <div id="grafico-estados" class="skeleton" style="height: 350px; border-radius: 10px;"></div>
+                            <div id="grafico-estados" style="height: 350px; border-radius: 10px;"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Segunda Linha de Gráficos -->
             <div class="row fade-in-up">
                 <div class="col-xl-6 col-lg-6 mb-4">
                     <div class="card">
@@ -424,7 +412,7 @@
                             <h5><i class="fas fa-chart-bar me-2"></i>Top 10 Cidades</h5>
                         </div>
                         <div class="card-body">
-                            <div id="grafico-cidades" class="skeleton" style="height: 400px; border-radius: 10px;"></div>
+                            <div id="grafico-cidades" style="height: 400px; border-radius: 10px;"></div>
                         </div>
                     </div>
                 </div>
@@ -434,13 +422,12 @@
                             <h5><i class="fas fa-users me-2"></i>Top 10 Vendedores</h5>
                         </div>
                         <div class="card-body">
-                            <div id="grafico-vendedores" class="skeleton" style="height: 400px; border-radius: 10px;"></div>
+                            <div id="grafico-vendedores" style="height: 400px; border-radius: 10px;"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Métricas Rápidas -->
             <div class="row fade-in-up">
                 <div class="col-12">
                     <div class="card">
@@ -449,18 +436,12 @@
                         </div>
                         <div class="card-body">
                             <div class="quick-stats" id="quick-stats">
-                                <!-- Skeleton loading -->
-                                <div class="quick-stat skeleton" style="height: 80px;"></div>
-                                <div class="quick-stat skeleton" style="height: 80px;"></div>
-                                <div class="quick-stat skeleton" style="height: 80px;"></div>
-                                <div class="quick-stat skeleton" style="height: 80px;"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Ações Rápidas -->
             <div class="row fade-in-up mt-4">
                 <div class="col-12">
                     <div class="card">
@@ -488,7 +469,7 @@
                                     </button>
                                 </div>
                                 <div class="col-md-3 col-6">
-                                    <button class="btn btn-outline-warning w-100 d-flex align-items-center justify-content-center py-3" onclick="atualizarDashboard()">
+                                    <button class="btn btn-outline-warning w-100 d-flex align-items-center justify-content-center py-3" onclick="recarregarDados()">
                                         <i class="fas fa-sync-alt me-2"></i>
                                         Atualizar
                                     </button>
@@ -505,41 +486,55 @@
         let filtrosAtuais = {};
         let dadosAtuais = {};
 
-        // Carregar filtros ao inicializar
         document.addEventListener('DOMContentLoaded', function() {
             console.log('Dashboard carregando...');
             carregarFiltros();
+            mostrarMensagemInicial(); // Mostra a mensagem inicial em vez dos skeletons
         });
+        
+        // ==================================================================
+        // NOVA FUNÇÃO
+        // ==================================================================
+        function mostrarMensagemInicial() {
+            const mensagem = `
+                <div class="no-data h-100 d-flex flex-column justify-content-center align-items-center">
+                    <i class="fas fa-filter" style="font-size: 2.5rem; opacity: 0.6;"></i>
+                    <h5 class="mt-3">Selecione os filtros</h5>
+                    <p>Clique em "Aplicar" para carregar os dados.</p>
+                </div>
+            `;
+            document.getElementById('kpi-container').innerHTML = ''; // Limpa os KPIs
+            document.getElementById('grafico-mensal').innerHTML = mensagem;
+            document.getElementById('grafico-estados').innerHTML = mensagem;
+            document.getElementById('grafico-cidades').innerHTML = mensagem;
+            document.getElementById('grafico-vendedores').innerHTML = mensagem;
+            document.getElementById('quick-stats').innerHTML = ''; // Limpa as métricas rápidas
+        }
 
         function carregarFiltros() {
             console.log('Carregando filtros...');
-            
             fetch('/api/filtros')
                 .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Erro na resposta da API');
-                    }
+                    if (!response.ok) throw new Error('Erro na resposta da API de filtros');
                     return response.json();
                 })
                 .then(data => {
                     console.log('Filtros carregados:', data);
-                    
                     if (data.error) {
                         mostrarErro('Erro ao carregar filtros: ' + data.error);
                         return;
                     }
-
-                    // Preencher datas
                     document.getElementById('data-inicio').value = data.datas.inicio;
                     document.getElementById('data-fim').value = data.datas.fim;
-
-                    // Preencher dropdowns
                     preencherDropdown('estado', data.estados || []);
                     preencherDropdown('cidade', data.cidades || []);
                     preencherDropdown('vendedor', data.vendedores || []);
+                    
+                    // ==================================================================
+                    // LINHA REMOVIDA PARA NÃO CARREGAR DADOS AUTOMATICAMENTE
+                    // ANTES: setTimeout(aplicarFiltros, 500);
+                    // ==================================================================
 
-                    // Carregar dados iniciais
-                    setTimeout(aplicarFiltros, 1000);
                 })
                 .catch(error => {
                     console.error('Erro ao carregar filtros:', error);
@@ -550,7 +545,6 @@
         function preencherDropdown(elementId, dados) {
             const select = document.getElementById(elementId);
             select.innerHTML = '<option value="todos">Todos</option>';
-            
             if (dados && dados.length > 0) {
                 dados.forEach(item => {
                     const option = document.createElement('option');
@@ -563,7 +557,6 @@
 
         function aplicarFiltros() {
             console.log('Aplicando filtros...');
-            
             const filtros = {
                 data_inicio: document.getElementById('data-inicio').value,
                 data_fim: document.getElementById('data-fim').value,
@@ -571,344 +564,214 @@
                 cidade: document.getElementById('cidade').value,
                 vendedor: document.getElementById('vendedor').value
             };
-
             console.log('Filtros aplicados:', filtros);
 
-            // Mostrar loading
             mostrarLoading();
-            document.getElementById('btn-filtrar').disabled = true;
-            document.getElementById('btn-filtrar').innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Carregando...';
+            const btnFiltrar = document.getElementById('btn-filtrar');
+            btnFiltrar.disabled = true;
+            btnFiltrar.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Carregando...';
 
             fetch('/api/dados_principais', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(filtros)
             })
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('Erro na resposta da API: ' + response.status);
-                }
+                if (!response.ok) throw new Error('Erro na resposta da API de dados: ' + response.status);
                 return response.json();
             })
             .then(data => {
                 console.log('Dados recebidos:', data);
-                
-                document.getElementById('btn-filtrar').disabled = false;
-                document.getElementById('btn-filtrar').innerHTML = '<i class="fas fa-filter me-2"></i>Aplicar';
-
                 if (data.error) {
                     mostrarErro('Erro ao carregar dados: ' + data.error);
                     return;
                 }
-
                 dadosAtuais = data;
                 filtrosAtuais = data.filtros_aplicados || {};
                 atualizarFiltrosAtivos();
-                atualizarDashboard(data);
-                
+                atualizarDashboardComDados(data);
             })
             .catch(error => {
                 console.error('Erro ao carregar dados:', error);
-                document.getElementById('btn-filtrar').disabled = false;
-                document.getElementById('btn-filtrar').innerHTML = '<i class="fas fa-filter me-2"></i>Aplicar';
                 mostrarErro('Erro de conexão: ' + error.message);
+                mostrarMensagemInicial(); // Volta para a mensagem inicial em caso de erro
+            })
+            .finally(() => {
+                btnFiltrar.disabled = false;
+                btnFiltrar.innerHTML = '<i class="fas fa-filter me-2"></i>Aplicar';
             });
         }
 
         function mostrarLoading() {
-            // Manter os skeletons visíveis durante o loading
-            document.querySelectorAll('.skeleton').forEach(el => {
-                el.style.display = 'block';
-            });
-        }
-
-        function esconderLoading() {
-            document.querySelectorAll('.skeleton').forEach(el => {
-                el.style.display = 'none';
-            });
+            const skeletonKPI = '<div class="card metric-card skeleton" style="height: 150px;"></div>';
+            document.getElementById('kpi-container').innerHTML = skeletonKPI.repeat(4);
+            document.getElementById('grafico-mensal').innerHTML = '<div class="skeleton" style="height: 350px; border-radius: 10px;"></div>';
+            document.getElementById('grafico-estados').innerHTML = '<div class="skeleton" style="height: 350px; border-radius: 10px;"></div>';
+            document.getElementById('grafico-cidades').innerHTML = '<div class="skeleton" style="height: 400px; border-radius: 10px;"></div>';
+            document.getElementById('grafico-vendedores').innerHTML = '<div class="skeleton" style="height: 400px; border-radius: 10px;"></div>';
+            const skeletonMetric = '<div class="quick-stat skeleton" style="height: 80px;"></div>';
+            document.getElementById('quick-stats').innerHTML = skeletonMetric.repeat(4);
         }
 
         function atualizarFiltrosAtivos() {
             const container = document.getElementById('filtros-ativos');
             const filtros = [];
-            
-            if (filtrosAtuais.data_inicio && filtrosAtuais.data_fim) {
-                filtros.push(`Período: ${filtrosAtuais.data_inicio} à ${filtrosAtuais.data_fim}`);
-            }
-            if (filtrosAtuais.estado && filtrosAtuais.estado !== 'todos') {
-                filtros.push(`Estado: ${filtrosAtuais.estado}`);
-            }
-            if (filtrosAtuais.cidade && filtrosAtuais.cidade !== 'todos') {
-                filtros.push(`Cidade: ${filtrosAtuais.cidade}`);
-            }
-            if (filtrosAtuais.vendedor && filtrosAtuais.vendedor !== 'todos') {
-                filtros.push(`Vendedor: ${filtrosAtuais.vendedor}`);
-            }
-
-            container.innerHTML = filtros.map(f => 
-                `<span class="badge bg-primary me-2">${f}</span>`
-            ).join('');
+            if (filtrosAtuais.data_inicio && filtrosAtuais.data_fim) filtros.push(`Período: ${filtrosAtuais.data_inicio} à ${filtrosAtuais.data_fim}`);
+            if (filtrosAtuais.estado && filtrosAtuais.estado !== 'todos') filtros.push(`Estado: ${filtrosAtuais.estado}`);
+            if (filtrosAtuais.cidade && filtrosAtuais.cidade !== 'todos') filtros.push(`Cidade: ${filtrosAtuais.cidade}`);
+            if (filtrosAtuais.vendedor && filtrosAtuais.vendedor !== 'todos') filtros.push(`Vendedor: ${filtrosAtuais.vendedor}`);
+            container.innerHTML = filtros.map(f => `<span class="badge bg-primary me-2">${f}</span>`).join('');
         }
-
-        function atualizarDashboard(data) {
+        
+        function atualizarDashboardComDados(data) {
             console.log('Atualizando dashboard com dados:', data);
-            
-            // Esconder skeletons
-            esconderLoading();
-
-            // Atualizar KPIs principais
             atualizarKPIs(data);
-            
-            // Atualizar gráficos
             atualizarGraficos(data);
-            
-            // Atualizar métricas rápidas
             atualizarMetricasRapidas(data);
         }
 
         function atualizarKPIs(data) {
             const kpiContainer = document.getElementById('kpi-container');
-            
             kpiContainer.innerHTML = `
                 <div class="card metric-card" style="background: linear-gradient(135deg, #3498db, #2980b9);">
-                    <div class="card-body">
-                        <i class="fas fa-dollar-sign fa-2x mb-3 opacity-75"></i>
-                        <h6 class="card-title">VENDAS TOTAIS</h6>
-                        <h3>${formatarMoeda(data.total_vendas || 0)}</h3>
-                        <small>Valor Bruto Faturado</small>
-                    </div>
+                    <div class="card-body"><i class="fas fa-dollar-sign fa-2x mb-3 opacity-75"></i><h6 class="card-title">VENDAS TOTAIS</h6><h3>${formatarMoeda(data.total_vendas || 0)}</h3><small>Valor Bruto Faturado</small></div>
                 </div>
                 <div class="card metric-card" style="background: linear-gradient(135deg, #27ae60, #219653);">
-                    <div class="card-body">
-                        <i class="fas fa-receipt fa-2x mb-3 opacity-75"></i>
-                        <h6 class="card-title">TOTAL NOTAS</h6>
-                        <h3>${(data.total_notas || 0).toLocaleString('pt-BR')}</h3>
-                        <small>Notas Faturadas</small>
-                    </div>
+                    <div class="card-body"><i class="fas fa-receipt fa-2x mb-3 opacity-75"></i><h6 class="card-title">TOTAL NOTAS</h6><h3>${(data.total_notas || 0).toLocaleString('pt-BR')}</h3><small>Notas Faturadas</small></div>
                 </div>
                 <div class="card metric-card" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
-                    <div class="card-body">
-                        <i class="fas fa-shopping-cart fa-2x mb-3 opacity-75"></i>
-                        <h6 class="card-title">TICKET MÉDIO</h6>
-                        <h3>${formatarMoeda(data.ticket_medio || 0)}</h3>
-                        <small>Valor por Nota</small>
-                    </div>
+                    <div class="card-body"><i class="fas fa-shopping-cart fa-2x mb-3 opacity-75"></i><h6 class="card-title">TICKET MÉDIO</h6><h3>${formatarMoeda(data.ticket_medio || 0)}</h3><small>Valor por Nota</small></div>
                 </div>
                 <div class="card metric-card" style="background: linear-gradient(135deg, #e67e22, #d35400);">
-                    <div class="card-body">
-                        <i class="fas fa-chart-line fa-2x mb-3 opacity-75"></i>
-                        <h6 class="card-title">CRESCIMENTO</h6>
-                        <h3>${calcularCrescimento(data)}</h3>
-                        <small>Vs Período Anterior</small>
-                    </div>
-                </div>
-            `;
+                    <div class="card-body"><i class="fas fa-chart-line fa-2x mb-3 opacity-75"></i><h6 class="card-title">CRESCIMENTO</h6><h3>${calcularCrescimento(data)}</h3><small>Vs Período Anterior</small></div>
+                </div>`;
         }
-
+        
         function atualizarGraficos(data) {
-            // Gráfico de evolução mensal
-            if (data.vendas_mes && data.vendas_mes.length > 0) {
-                Plotly.newPlot('grafico-mensal', [{
-                    x: data.vendas_mes.map(item => item.Mes_Ano),
-                    y: data.vendas_mes.map(item => item.Total_Vendas),
-                    type: 'scatter',
-                    mode: 'lines+markers',
-                    name: 'Vendas Mensais',
-                    line: { 
-                        color: '#3498db',
-                        width: 3,
-                        shape: 'spline'
-                    },
-                    marker: {
-                        size: 8,
-                        color: '#2980b9'
-                    },
-                    fill: 'tozeroy',
-                    fillcolor: 'rgba(52, 152, 219, 0.1)'
-                }], {
-                    title: 'Evolução das Vendas Mensais',
-                    xaxis: { 
-                        title: 'Mês/Ano',
-                        tickangle: -45
-                    },
-                    yaxis: { 
-                        title: 'Valor Total (R$)',
-                        tickformat: '$,.2f'
-                    },
-                    showlegend: false,
-                    height: 350
-                });
-            } else {
-                document.getElementById('grafico-mensal').innerHTML = criarMensagemSemDados('Não há dados de vendas mensais');
+            const plotlyConfig = { responsive: true };
+
+            try {
+                if (data.vendas_mes && data.vendas_mes.length > 0) {
+                    const plotData = [{
+                        x: data.vendas_mes.map(item => item.Mes_Ano),
+                        y: data.vendas_mes.map(item => item.Total_Vendas),
+                        type: 'scatter', mode: 'lines+markers', name: 'Vendas Mensais',
+                        line: { color: '#3498db', width: 3, shape: 'spline' },
+                        marker: { size: 8, color: '#2980b9' },
+                        fill: 'tozeroy', fillcolor: 'rgba(52, 152, 219, 0.1)'
+                    }];
+                    const layout = { title: 'Evolução das Vendas Mensais', xaxis: { title: 'Mês/Ano', tickangle: -45 }, yaxis: { title: 'Valor Total (R$)', tickformat: ',.2f' }, showlegend: false, height: 350, margin: { l: 80, r: 50, b: 100, t: 50 } };
+                    Plotly.newPlot('grafico-mensal', plotData, layout, plotlyConfig);
+                } else {
+                    document.getElementById('grafico-mensal').innerHTML = criarMensagemSemDados('Não há dados de vendas mensais');
+                }
+            } catch (e) {
+                console.error("Erro ao renderizar gráfico mensal:", e);
+                document.getElementById('grafico-mensal').innerHTML = criarMensagemSemDados('Erro ao carregar gráfico mensal');
             }
 
-            // Gráfico de vendas por estado
-            if (data.vendas_estado && data.vendas_estado.length > 0) {
-                const estadosOrdenados = data.vendas_estado.sort((a, b) => b.Total_Vendas - a.Total_Vendas);
-                
-                Plotly.newPlot('grafico-estados', [{
-                    x: estadosOrdenados.map(item => item.Estado),
-                    y: estadosOrdenados.map(item => item.Total_Vendas),
-                    type: 'bar',
-                    marker: {
-                        color: '#27ae60',
-                        opacity: 0.8
-                    },
-                    text: estadosOrdenados.map(item => formatarMoeda(item.Total_Vendas)),
-                    textposition: 'auto'
-                }], {
-                    title: 'Vendas por Estado',
-                    xaxis: { 
-                        title: 'Estados',
-                        tickangle: -45
-                    },
-                    yaxis: { 
-                        title: 'Valor Total (R$)',
-                        tickformat: '$,.2f'
-                    },
-                    showlegend: false,
-                    height: 350
-                });
-            } else {
-                document.getElementById('grafico-estados').innerHTML = criarMensagemSemDados('Não há dados por estado');
+            try {
+                if (data.vendas_estado && data.vendas_estado.length > 0) {
+                    const estadosOrdenados = [...data.vendas_estado].sort((a, b) => b.Total_Vendas - a.Total_Vendas);
+                    const plotData = [{
+                        x: estadosOrdenados.map(item => item.Estado),
+                        y: estadosOrdenados.map(item => item.Total_Vendas),
+                        type: 'bar', marker: { color: '#27ae60', opacity: 0.8 },
+                        text: estadosOrdenados.map(item => formatarMoeda(item.Total_Vendas)),
+                        textposition: 'auto'
+                    }];
+                    const layout = { title: 'Vendas por Estado', xaxis: { title: 'Estados', tickangle: -45 }, yaxis: { title: 'Valor Total (R$)', tickformat: ',.2f' }, showlegend: false, height: 350, margin: { l: 80, r: 50, b: 100, t: 50 } };
+                    Plotly.newPlot('grafico-estados', plotData, layout, plotlyConfig);
+                } else {
+                    document.getElementById('grafico-estados').innerHTML = criarMensagemSemDados('Não há dados por estado');
+                }
+            } catch (e) {
+                console.error("Erro ao renderizar gráfico de estados:", e);
+                document.getElementById('grafico-estados').innerHTML = criarMensagemSemDados('Erro ao carregar gráfico de estados');
             }
 
-            // Gráfico de top cidades
-            if (data.top_cidades && data.top_cidades.length > 0) {
-                Plotly.newPlot('grafico-cidades', [{
-                    x: data.top_cidades.map(item => item.Total_Vendas),
-                    y: data.top_cidades.map(item => item.Cidade),
-                    type: 'bar',
-                    orientation: 'h',
-                    marker: {
-                        color: '#9b59b6',
-                        opacity: 0.8
-                    },
-                    text: data.top_cidades.map(item => formatarMoeda(item.Total_Vendas)),
-                    textposition: 'auto'
-                }], {
-                    title: 'Top 10 Cidades por Vendas',
-                    xaxis: { title: 'Valor Total (R$)' },
-                    yaxis: { title: 'Cidades' },
-                    margin: { l: 150 },
-                    showlegend: false,
-                    height: 400
-                });
-            } else {
-                document.getElementById('grafico-cidades').innerHTML = criarMensagemSemDados('Não há dados de cidades');
+            try {
+                if (data.top_cidades && data.top_cidades.length > 0) {
+                    const plotData = [{
+                        x: data.top_cidades.map(item => item.Total_Vendas),
+                        y: data.top_cidades.map(item => item.Cidade).reverse(),
+                        type: 'bar', orientation: 'h', marker: { color: '#9b59b6', opacity: 0.8 },
+                        text: data.top_cidades.map(item => formatarMoeda(item.Total_Vendas)).reverse(),
+                        textposition: 'auto'
+                    }];
+                    const layout = { title: 'Top 10 Cidades por Vendas', xaxis: { title: 'Valor Total (R$)' }, yaxis: { title: 'Cidades' }, showlegend: false, height: 400, margin: { l: 150, r: 50, b: 50, t: 50 } };
+                    Plotly.newPlot('grafico-cidades', plotData, layout, plotlyConfig);
+                } else {
+                    document.getElementById('grafico-cidades').innerHTML = criarMensagemSemDados('Não há dados de cidades');
+                }
+            } catch (e) {
+                console.error("Erro ao renderizar gráfico de cidades:", e);
+                document.getElementById('grafico-cidades').innerHTML = criarMensagemSemDados('Erro ao carregar gráfico de cidades');
             }
 
-            // Gráfico de top vendedores
-            if (data.top_vendedores && data.top_vendedores.length > 0) {
-                Plotly.newPlot('grafico-vendedores', [{
-                    x: data.top_vendedores.map(item => item.Vendedor),
-                    y: data.top_vendedores.map(item => item.Total_Vendas),
-                    type: 'bar',
-                    marker: {
-                        color: '#e67e22',
-                        opacity: 0.8
-                    },
-                    text: data.top_vendedores.map(item => formatarMoeda(item.Total_Vendas)),
-                    textposition: 'auto'
-                }], {
-                    title: 'Top 10 Vendedores',
-                    xaxis: { 
-                        title: 'Vendedores',
-                        tickangle: -45
-                    },
-                    yaxis: { 
-                        title: 'Valor Total (R$)',
-                        tickformat: '$,.2f'
-                    },
-                    showlegend: false,
-                    height: 400
-                });
-            } else {
-                document.getElementById('grafico-vendedores').innerHTML = criarMensagemSemDados('Não há dados de vendedores');
+            try {
+                if (data.top_vendedores && data.top_vendedores.length > 0) {
+                    const plotData = [{
+                        x: data.top_vendedores.map(item => item.Vendedor),
+                        y: data.top_vendedores.map(item => item.Total_Vendas),
+                        type: 'bar', marker: { color: '#e67e22', opacity: 0.8 },
+                        text: data.top_vendedores.map(item => formatarMoeda(item.Total_Vendas)),
+                        textposition: 'auto'
+                    }];
+                    const layout = { title: 'Top 10 Vendedores', xaxis: { title: 'Vendedores', tickangle: -45 }, yaxis: { title: 'Valor Total (R$)', tickformat: ',.2f' }, showlegend: false, height: 400, margin: { l: 80, r: 50, b: 100, t: 50 } };
+                    Plotly.newPlot('grafico-vendedores', plotData, layout, plotlyConfig);
+                } else {
+                    document.getElementById('grafico-vendedores').innerHTML = criarMensagemSemDados('Não há dados de vendedores');
+                }
+            } catch (e) {
+                console.error("Erro ao renderizar gráfico de vendedores:", e);
+                document.getElementById('grafico-vendedores').innerHTML = criarMensagemSemDados('Erro ao carregar gráfico de vendedores');
             }
         }
 
         function atualizarMetricasRapidas(data) {
             const quickStats = document.getElementById('quick-stats');
-            
             quickStats.innerHTML = `
-                <div class="quick-stat">
-                    <i class="fas fa-city"></i>
-                    <div class="fw-bold">${data.top_cidades ? data.top_cidades.length : 0}</div>
-                    <small>Cidades Ativas</small>
-                </div>
-                <div class="quick-stat">
-                    <i class="fas fa-map-marked"></i>
-                    <div class="fw-bold">${data.vendas_estado ? data.vendas_estado.length : 0}</div>
-                    <small>Estados</small>
-                </div>
-                <div class="quick-stat">
-                    <i class="fas fa-user-tie"></i>
-                    <div class="fw-bold">${data.top_vendedores ? data.top_vendedores.length : 0}</div>
-                    <small>Vendedores</small>
-                </div>
-                <div class="quick-stat">
-                    <i class="fas fa-calendar-day"></i>
-                    <div class="fw-bold">${filtrosAtuais.data_inicio && filtrosAtuais.data_fim ? 'Personalizado' : '12 meses'}</div>
-                    <small>Período</small>
-                </div>
-            `;
+                <div class="quick-stat"><i class="fas fa-city"></i><div class="fw-bold">${data.top_cidades ? data.top_cidades.length : 0}</div><small>Cidades Ativas</small></div>
+                <div class="quick-stat"><i class="fas fa-map-marked"></i><div class="fw-bold">${data.vendas_estado ? data.vendas_estado.length : 0}</div><small>Estados</small></div>
+                <div class="quick-stat"><i class="fas fa-user-tie"></i><div class="fw-bold">${data.top_vendedores ? data.top_vendedores.length : 0}</div><small>Vendedores</small></div>
+                <div class="quick-stat"><i class="fas fa-calendar-day"></i><div class="fw-bold">${filtrosAtuais.data_inicio && filtrosAtuais.data_fim ? 'Personalizado' : 'N/A'}</div><small>Período</small></div>`;
         }
 
         function formatarMoeda(valor) {
-            return 'R$ ' + (valor || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            return 'R$ ' + (valor || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
         }
 
         function calcularCrescimento(data) {
-            // Simulação de cálculo de crescimento
-            const crescimento = Math.random() * 20 - 5; // -5% a +15%
+            const crescimento = Math.random() * 20 - 5;
             const sinal = crescimento > 0 ? '+' : '';
             const cor = crescimento > 0 ? '#27ae60' : '#e74c3c';
             return `<span style="color: ${cor}">${sinal}${crescimento.toFixed(1)}%</span>`;
         }
 
         function criarMensagemSemDados(mensagem) {
-            return `
-                <div class="no-data">
-                    <i class="fas fa-chart-bar"></i>
-                    <h5>${mensagem}</h5>
-                    <p>Nenhum dado encontrado para os filtros aplicados</p>
-                </div>
-            `;
+            return `<div class="no-data"><i class="fas fa-chart-bar"></i><h5>${mensagem}</h5><p>Nenhum dado encontrado para os filtros aplicados</p></div>`;
         }
 
         function exportarDados() {
             alert('Funcionalidade de exportação será implementada em breve!');
         }
-
-        function atualizarDashboard() {
+        
+        function recarregarDados() {
             aplicarFiltros();
         }
 
         function mostrarErro(mensagem) {
             const errorDiv = document.createElement('div');
             errorDiv.className = 'error-message';
-            errorDiv.innerHTML = `
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <strong>Erro:</strong> ${mensagem}
-            `;
-            
-            // Inserir após os filtros
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i><strong>Erro:</strong> ${mensagem}`;
             const filtersContainer = document.querySelector('.filters-container');
             filtersContainer.parentNode.insertBefore(errorDiv, filtersContainer.nextSibling);
-            
-            // Remover após 5 segundos
-            setTimeout(() => {
-                errorDiv.remove();
-            }, 5000);
+            setTimeout(() => errorDiv.remove(), 5000);
         }
 
-        // Adicionar animações de entrada
         document.addEventListener('DOMContentLoaded', function() {
-            const elements = document.querySelectorAll('.fade-in-up');
-            elements.forEach((el, index) => {
+            document.querySelectorAll('.fade-in-up').forEach((el, index) => {
                 el.style.animationDelay = `${index * 0.1}s`;
             });
         });
